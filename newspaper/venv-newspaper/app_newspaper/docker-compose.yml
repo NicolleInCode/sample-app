@@ -1,0 +1,48 @@
+version: '3'
+
+services:
+  web:
+    build: .
+    restart: always
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=your_secret_key_here
+      - DB_ENGINE=django.db.backends.mysql
+      - DB_NAME=newspaper
+      - DB_USER=root
+      - DB_PASSWORD=vIOLETTA_16066
+      - DB_HOST=db
+      - DB_PORT=3306
+    depends_on:
+      - db
+    networks:
+      - newspaper_network
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+
+  db:
+    image: mysql:8
+    restart: always
+    volumes:
+      - mysql_data:/var/lib/mysql
+    environment:
+      - MYSQL_DATABASE=newspaper
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=vIOLETTA_16066
+      - MYSQL_ROOT_PASSWORD=vIOLETTA_16066
+    networks:
+      - newspaper_network
+    ports:
+      - "3306:3306"  
+
+networks:
+  newspaper_network:
+    driver: bridge
+
+volumes:
+  mysql_data:

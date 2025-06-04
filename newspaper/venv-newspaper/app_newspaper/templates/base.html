@@ -1,0 +1,98 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+{% load static %}
+<html>
+    <head>
+        <!-- Configuración del documento -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        
+        <!-- Título dinámico: puede ser modificado por las plantillas hijas -->
+        <title>{% block title %} My movie app{% endblock title %}</title>
+        
+        <!-- Archivos CSS -->
+        <!-- Bootstrap CSS para estilos responsivos -->
+        <link rel="stylesheet" href="{% static 'bootstrap-5.2.3-dist/css/bootstrap.min.css' %}">
+        <!-- CSS personalizado para añadir estilos propios -->
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    </head>
+    <body>
+        <!-- Encabezado principal -->
+        <header class="header">
+            <div class="container">
+                <!-- Título del sitio con emojis decorativos -->
+                <h1>📽️🎞️🎞️🎞️🎞️🎞️PeliVerse🎞️🎞️🎞️🎞️🎞️</h1>
+            </div>
+        </header>
+        
+        <!-- Contenedor principal -->
+        <div class="container">
+            <!-- Barra de navegación -->
+            <header class="p-3 mb-3 border-bottom">
+                <div class="container">
+                    <!-- Elementos de navegación con alineación flexible -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                        <!-- Enlace al inicio de la página -->
+                        <a class="navbar-brand" href="{% url 'home' %}">Movie Collection</a>
+                        
+                        <!-- Navegación principal -->
+                        <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                            <!-- Mostrar opciones según el estado del usuario -->
+                            {% if user.is_authenticated %}
+                                <!-- Enlace para crear un nuevo artículo -->
+                                <li><a href="{% url 'article_new' %}" class="nav-link px-2 link-dark">+ New</a></li>
+                            </ul>
+                            <!-- Menú desplegable para usuarios autenticados -->
+                            <div class="dropdown text-end">
+                                <a href="#" class="d-block link-dark text-decoration-none dropdown-toggle"
+                                   id="dropdownUser1" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <!-- Nombre del usuario autenticado -->
+                                    {{ user.username }}
+                                </a>
+                                <!-- Opciones del menú desplegable -->
+                                <ul class="dropdow-menu text-small" aria-labelledby="dropdownUser1">
+                                    <!-- Enlace para cambiar contraseña -->
+                                    <li><a class="dropdown-item" href="{% url 'password_change' %}">Change password</a></li>
+                                    <!-- Botón para cerrar sesión -->
+                                    <form method="POST" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item">Log Out</button>
+                                    </form>
+                                    <!-- Enlace a la lista de artículos -->
+                                    <li><a class="dropdown-item" href="{% url 'article_list' %}">Article</a></li>
+                                </ul>
+                            </div>
+                            {% else %}
+                            </ul>
+                            <!-- Botones para usuarios no autenticados -->
+                            <div class="text-end">
+                                <!-- Botón para iniciar sesión -->
+                                <a href="{% url 'login' %}" class="btn btn-outline-primary me-2">Log In</a>
+                                <!-- Botón para registrarse -->
+                                <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up</a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </header>
+                
+                <!-- Contenido dinámico -->
+                <main>
+                    {% block content %}
+                    {% endblock content %}
+                </main>
+                
+                <!-- Pie de página -->
+                <footer class="footer">
+                    <div class="container">
+                        <!-- Información de derechos reservados -->
+                        <p> 🎬2024 My Movie Site. Todos los derechos reservados.</p>
+                    </div>
+                </footer>
+            </div>
+        
+        <!-- Archivos JS -->
+        <!-- Bootstrap JS para funcionalidades interactivas -->
+        <script src="{% static 'bootstrap-5.2.2-dist/js/bootstrap.min.js' %}"></script>
+    </body>
+</html>

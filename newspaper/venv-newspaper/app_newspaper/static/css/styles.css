@@ -1,0 +1,90 @@
+/* static/css/styles.css */
+
+/* Links del navbar y dropdown */
+.nav-link, .dropdown-item {
+    color: #d4ac0d !important; /* Dorado claro */
+}
+
+.nav-link:hover, .dropdown-item:hover {
+    color: #ffffff !important; /* Blanco */
+}
+
+/* Estilo general para párrafos */
+p {
+    color: #d4ac0d; /* Dorado claro */
+}
+
+/* Estilo para el container general */
+.container {
+    color: #d4ac0d; /* Texto dorado */
+    margin-top: 20px;
+}
+
+/* Estilos para el header */
+.header {
+    background-color: #e50914; /* Rojo */
+    color: #d4ac0d; /* Color dorado */
+    padding: 20px;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin: 0;
+    font-weight: bold;
+    color: #ffffff; /* Título en blanco */
+}
+
+/* Estilos para el footer */
+.footer {
+    background-color: #e50914; /* Rojo */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Estilos personalizados para las tarjetas de películas */
+.card {
+    background-color: #292929; /* Fondo oscuro de la tarjeta */
+    color: #fff; /* Texto blanco */
+    border: none;
+    border-radius: 10px;
+}
+
+.card-title {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.card-body {
+    background-color: #010733; /* Fondo azul oscuro */
+}
+
+.card img {
+    border-radius: 5px;
+}
+
+.btn-primary {
+    background-color: #e50914; /* Botón rojo */
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #f40612; /* Botón rojo más claro al pasar el cursor */
+}
+
+/* Estilos para el main container */
+.container {
+    color: #d4ac0d; /* Texto dorado */
+    margin-top: 20px;
+}
+
+/* Estilos generales */
+body {
+    background-color: #000000; /* Fondo negro */
+    color: #d4ac0d; /* Texto dorado por defecto */
+    font-family: Arial, sans-serif;
+}
